@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TrackSongs Official</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Roboto', sans-serif; background:#121212; color:#fff; min-height:100vh; }
+
+  /* Header */
+  header { padding:30px 20px; text-align:center; background:linear-gradient(135deg,#f093fb,#f5576c); }
+  header h1 { font-family:'Montserrat', sans-serif; font-size:3rem; letter-spacing:2px; }
+  header p { font-size:1.2rem; margin-top:5px; }
+
+  /* Navigation & search */
+  nav { display:flex; justify-content:center; gap:20px; padding:15px; background:#1f1f1f; flex-wrap:wrap; }
+  nav a { font-weight:700; color:#f093fb; transition:0.3s; cursor:pointer; }
+  nav a:hover { color:#f5576c; }
+  .search-container { margin-top:10px; }
+  input[type="text"] { padding:8px 15px; border-radius:12px; border:none; width:250px; font-size:1rem; }
+
+  /* Main container */
+  .screen { padding:30px 20px; display:flex; flex-wrap:wrap; justify-content:center; gap:20px; transition: all 0.5s ease; }
+  .hidden { display:none; opacity:0; }
+
+  /* Song cards */
+  .song-card { background:rgba(255,255,255,0.1); backdrop-filter:blur(8px); border-radius:15px; padding:20px; width:250px; cursor:pointer; transition: transform 0.3s, box-shadow 0.3s; }
+  .song-card:hover { transform:translateY(-5px); box-shadow:0 15px 25px rgba(0,0,0,0.4); }
+  .song-card h2 { font-family:'Montserrat', sans-serif; font-size:1.5rem; margin-bottom:10px; }
+  .song-card p { margin:5px 0; font-size:1rem; }
+
+  /* Detail screen */
+  .song-detail { flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:60vh; transition: all 0.5s ease; }
+  .song-detail h1 { font-size:3rem; margin-bottom:20px; }
+  .song-detail p { font-size:1.2rem; margin:10px 0; }
+  .back-btn { margin-top:30px; padding:12px 25px; background:#f093fb; border-radius:12px; font-weight:700; cursor:pointer; transition:0.3s; color:#121212; }
+  .back-btn:hover { background:#f5576c; color:#fff; }
+
+  /* Footer */
+  footer { text-align:center; padding:20px; font-size:0.9rem; color: rgba(255,255,255,0.6); background:#1f1f1f; }
+
+  @media(max-width:600px){ .song-card { width:80%; } header h1{ font-size:2.5rem;} input[type="text"]{width:80%;} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TrackSongs Official</h1>
+  <p>Your ultimate music BPM & Key explorer</p>
+</header>
+
+<nav>
+  <a onclick="showMain()">Home</a>
+  <div class="search-container">
+    <input type="text" id="search-input" placeholder="Search songs or artists..." onkeyup="filterSongs()">
+  </div>
+</nav>
+
+<!-- Main song list -->
+<div id="main-screen" class="screen">
+  <div class="song-card" onclick="showDetail('Yummy','Justin Bieber','146','D minor')">
+    <h2>Yummy</h2>
+    <p>Artist: Justin Bieber</p>
+    <p>BPM: 146</p>
+    <p>Key: D minor</p>
+  </div>
+
+  <div class="song-card" onclick="showDetail('Bob-omb Battlefield','Nintendo 64','110–113','C minor')">
+    <h2>Bob-omb Battlefield</h2>
+    <p>Artist: Nintendo 64</p>
+    <p>BPM: 110–113</p>
+    <p>Key: C minor</p>
+  </div>
+
+  <div class="song-card" onclick="showDetail('Mayonaka no Door','Miki Matsubara','108','D minor')">
+    <h2>Mayonaka no Door</h2>
+    <p>Artist: Miki Matsubara</p>
+    <p>BPM: 108</p>
+    <p>Key: D minor</p>
+  </div>
+
+  <div class="song-card" onclick="showDetail('Feels','Calvin Harris','101','B minor')">
+    <h2>Feels</h2>
+    <p>Artist: Calvin Harris</p>
+    <p>BPM: 101</p>
+    <p>Key: B minor</p>
+  </div>
+
+  <div class="song-card" onclick="showDetail('The Hustle','Van McCoy','110–112','C major')">
+    <h2>The Hustle</h2>
+    <p>Artist: Van McCoy</p>
+    <p>BPM: 110–112</p>
+    <p>Key: C major</p>
+  </div>
+</div>
+
+<!-- Detail screen -->
+<div id="detail-screen" class="screen song-detail hidden">
+  <h1 id="song-title"></h1>
+  <p id="song-artist"></p>
+  <p id="song-bpm"></p>
+  <p id="song-key"></p>
+  <div class="back-btn" onclick="showMain()">← Back to TrackSongs</div>
+</div>
+
+<footer>
+  &copy; 2026 TrackSongs Official. All rights reserved.
+</footer>
+
+<script>
+  // Show song detail screen
+  function showDetail(title, artist, bpm, key){
+    document.getElementById('main-screen').classList.add('hidden');
+    document.getElementById('detail-screen').classList.remove('hidden');
+    document.getElementById('song-title').textContent = title;
+    document.getElementById('song-artist').textContent = 'Artist: ' + artist;
+    document.getElementById('song-bpm').textContent = 'BPM: ' + bpm;
+    document.getElementById('song-key').textContent = 'Key: ' + key;
+  }
+
+  // Back to main screen
+  function showMain(){
+    document.getElementById('detail-screen').classList.add('hidden');
+    document.getElementById('main-screen').classList.remove('hidden');
+  }
+
+  // Filter songs by title or artist
+  function filterSongs(){
+    let input = document.getElementById('search-input').value.toLowerCase();
+    let cards = document.querySelectorAll('#main-screen .song-card');
+    cards.forEach(card=>{
+      let text = card.textContent.toLowerCase();
+      card.style.display = text.includes(input) ? 'block' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>
